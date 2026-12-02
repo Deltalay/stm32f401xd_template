@@ -202,10 +202,10 @@ void FullClockInit(void) {
   FLASH->ACR = FLASH_ACR_ICEN | FLASH_ACR_DCEN | FLASH_ACR_PRFTEN |
                FLASH_ACR_LATENCY_2WS;
   RCC->PLLCFGR = (25U << RCC_PLLCFGR_PLLM_Pos) |
-                   (276U << RCC_PLLCFGR_PLLN_Pos) | 
-                   (0U << RCC_PLLCFGR_PLLP_Pos) |  // 0U = /2 -> 144 MHz
+                   (336U << RCC_PLLCFGR_PLLN_Pos) | 
+                   (1U << RCC_PLLCFGR_PLLP_Pos) |
                    RCC_PLLCFGR_PLLSRC_HSE | 
-                   (6U << RCC_PLLCFGR_PLLQ_Pos);
+                   (7U << RCC_PLLCFGR_PLLQ_Pos);
   RCC->CR |= RCC_CR_PLLON;
   while (!(RCC->CR & RCC_CR_PLLRDY))
     ;
