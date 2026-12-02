@@ -3,15 +3,15 @@ CC      = arm-none-eabi-gcc
 OBJCOPY = arm-none-eabi-objcopy
 SIZE    = arm-none-eabi-size
 CPU_FLAGS = -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard
-CFLAGS  = $(CPU_FLAGS) -Wall -Wextra -O0 -g3
+CFLAGS  = $(CPU_FLAGS) -ffreestanding -Wall -Wextra -O0 -g3
 CFLAGS += -ffunction-sections -fdata-sections
 CFLAGS += -DSTM32F401xC
 
 INCLUDES = -Iincludes -Iincludes/cmsis
 
-LDFLAGS = $(CPU_FLAGS) -T STM32F401CC_FLASH.ld
-LDFLAGS += -Wl,--gc-sections -Wl,-Map=$(TARGET).map
-LDFLAGS += --specs=nano.specs --specs=nosys.specs
+LDFLAGS = $(CPU_FLAGS) -T STM32F401xD.ld
+LDFLAGS += -nostdlib
+LDFLAGS += -Wl,--gc-sections -Wl,-Map=$(BUILD_DIR)/$(TARGET).map
 
 SRCS = src/main.c \
        src/system_stm32f4xx.c \

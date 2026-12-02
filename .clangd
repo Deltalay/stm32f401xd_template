@@ -1,0 +1,10 @@
+CompileFlags:
+    Add:
+        - -DSTM32F401xC
+        - -U__clang__
+        - -D__GNUC__=12
+        - -Iincludes
+        - -Iincludes/cmsis
+        - --target=arm-none-eabi
+        - -mcpu=cortex-m4
+        - -mthumb
