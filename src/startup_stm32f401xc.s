@@ -95,7 +95,8 @@ LoopFillZerobss:
   bcc FillZerobss
 
 /* Call the application's entry point.*/
-  bl  main
+  bl FullClockInit
+  bl main
   bx  lr
 .size  Reset_Handler, .-Reset_Handler
 
