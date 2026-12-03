@@ -6,9 +6,12 @@ CPU_FLAGS = -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard
 CFLAGS  = $(CPU_FLAGS) -ffreestanding -Wall -Wextra -O0 -g3
 CFLAGS += -ffunction-sections -fdata-sections
 CFLAGS += -DSTM32F401xC
-
+CFLAGS += -Wno-main-return-type
 INCLUDES = -Iincludes -Iincludes/cmsis
-
+OPENOCD = openocd
+OPENOCD_INTERFACE = interface/cmsis-dap.cfg
+OPENOCD_TARGET = target/stm32f4x.cfg
+OPENOCD_ARGS = -c "transport select swd" -c "adapter speed 100"
 LDFLAGS = $(CPU_FLAGS) -T STM32F401xD.ld
 LDFLAGS += -nostdlib
 LDFLAGS += -Wl,--gc-sections -Wl,-Map=$(BUILD_DIR)/$(TARGET).map
@@ -51,4 +54,11 @@ $(BUILD_DIR):
 clean:
 	rm -rf $(BUILD_DIR)
 
-.PHONY: all clean
+flash: $(BUILD_DIR)/$(TARGET).elf
+	$(OPENOCD) \
+		-f $(OPENOCD_INTERFACE) \
+		$(OPENOCD_ARGS) \
+		-f $(OPENOCD_TARGET) \
+		-c "program $< verify reset exit"
+
+.PHONY: all clean flash
