@@ -10,6 +10,12 @@ void uart_tramsit(const uint8_t *data, uint8_t len) {
     i++;
   }
 }
+
+void swo_print(const uint8_t *str) {
+  while (*str) {
+    ITM_SendChar((uint32_t)(*str++));
+  }
+}
 static volatile float fpu_sink = 0.0f;
 void main(void) {
   RCC->AHB1ENR |= RCC_AHB1ENR_GPIOBEN;
@@ -60,8 +66,10 @@ void main(void) {
     }
     if (i == 65535) {
       direction = 1;
+      swo_print((const uint8_t *)"Peak\r\n");
     } else if (i == 0) {
       direction = 0;
+      // swo_print((const uint8_t *)"Low\r\n");
     }
 
     TIM3->CCR2 = i;
