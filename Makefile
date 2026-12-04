@@ -3,7 +3,7 @@ CC      = arm-none-eabi-gcc
 OBJCOPY = arm-none-eabi-objcopy
 SIZE    = arm-none-eabi-size
 CPU_FLAGS = -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard
-CFLAGS  = $(CPU_FLAGS) -ffreestanding -Wall -Wextra -O0 -g3
+CFLAGS  = $(CPU_FLAGS) -ffreestanding -Wall -Wextra -O3 -g3
 CFLAGS += -ffunction-sections -fdata-sections
 CFLAGS += -DSTM32F401xC
 CFLAGS += -Wno-main-return-type
@@ -11,7 +11,7 @@ INCLUDES = -Iincludes -Iincludes/cmsis
 OPENOCD = openocd
 OPENOCD_INTERFACE = interface/cmsis-dap.cfg
 OPENOCD_TARGET = target/stm32f4x.cfg
-OPENOCD_ARGS = -c "transport select swd" -c "adapter speed 100"
+OPENOCD_ARGS = -c "transport select swd" -c "adapter speed 1000"
 LDFLAGS = $(CPU_FLAGS) -T STM32F401xD.ld
 LDFLAGS += -nostdlib
 LDFLAGS += -Wl,--gc-sections -Wl,-Map=$(BUILD_DIR)/$(TARGET).map
